@@ -1,58 +1,95 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Apex Custom Furniture & Commercial Interiors Ltd — Operations & Workshop Portal
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A full-stack Laravel 12 enterprise web application built for **Apex Custom Furniture & Commercial Interiors Ltd (Kampala)** to manage corporate client orders, custom furniture specifications, design revisions, raw material reservations, workshop craftsman scheduling, commercial 18% VAT invoicing, partial/final payment receipts, RESTful JSON APIs, and executive PDF/CSV reporting.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Key System Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+1. **6-Role Access Control (RBAC)**:
+   - **Administrator**: Full control over product categories, staff profiles & roles, raw material inventory, corporate clients, custom orders, workshop schedules, billing, and executive reports.
+   - **Sales Manager**: Corporate client registration, custom order creation with live stock/workload validation, and workshop production scheduling.
+   - **Furniture Designer**: Order specification management, CAD/PDF blueprint uploads, and automatic design revision incrementation (`Rev 1`, `Rev 2`, etc.).
+   - **Workshop Craftsman**: Assigned workshop bay schedules, daily capacity tracking, and production stage progression (`In Production` → `Quality Check` → `Ready for Delivery` → `Delivered`).
+   - **Accountant**: Commercial 18% VAT invoice generation, partial deposit & final balance receipts, and financial PDF/CSV reporting.
+   - **Corporate Client**: Restricted self-service portal to track order progress, download design specifications, and view VAT invoice statements & deposit receipts.
+2. **Workshop Capacity & Stock Protection**:
+   - Blocks overlapping workstation bay bookings (`Bay A`–`Bay D`).
+   - Enforces craftsman daily working hour capacity limits.
+   - Automatically reserves raw materials upon order creation and alerts when stock falls below reorder levels.
+3. **Live AJAX & RESTful JSON API (`routes/api.php`)**:
+   - Real-time material availability and craftsman workload checker (`/orders/check-resources` & `/api/v1/resources/check`).
+   - Live Chart.js dashboard polling (`/dashboard/live-data`) and RESTful summary endpoints (`/api/v1/dashboard/summary`, `/api/v1/orders`).
+4. **Executive Reports & PDF / CSV Exports**:
+   - Date-filtered Sales, Active Production Pipeline, and Unpaid Receivables reports with instant **PDF** and **CSV/Excel** downloads.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Installation & Environment Setup
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+1. **Clone the Repository** into your web server root (`C:\xampp\htdocs\apex-furniture`):
+   ```bash
+   git clone https://github.com/Nukaash/apex-furniture
+   cd apex-furniture
+   ```
+2. **Install PHP Dependencies**:
+   ```bash
+   composer install
+   ```
+3. **Configure Environment (`.env`)**:
+   Copy `.env.example` to `.env` and configure your MySQL database parameters:
+   ```env
+   APP_NAME="Apex Interiors"
+   APP_URL=http://127.0.0.1:8000
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=apex_furniture
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+4. **Generate Application Key, Link Storage & Seed Database**:
+   ```bash
+   php artisan key:generate
+   php artisan storage:link
+   php artisan migrate:fresh --seed
+   ```
+5. **Start the Development Server**:
+   ```bash
+   php artisan serve
+   ```
+   Visit `http://127.0.0.1:8000` in your browser.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Seeded Demo Accounts (Password: `password123`)
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **Administrator** | `admin@apexinteriors.co.ug` | `password123` |
+| **Sales Manager** | `sales@apexinteriors.co.ug` | `password123` |
+| **Furniture Designer** | `designer@apexinteriors.co.ug` | `password123` |
+| **Craftsman (Joinery)** | `craftsman@apexinteriors.co.ug` | `password123` |
+| **Craftsman (Upholstery)** | `upholstery@apexinteriors.co.ug` | `password123` |
+| **Accountant** | `accounts@apexinteriors.co.ug` | `password123` |
+| **Corporate Client** | `client@stanbicdemo.co.ug` | `password123` |
 
-```bash
-composer require laravel/boost --dev
+---
 
-php artisan boost:install
-```
+## System Module Screenshots
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 1. Authentication Portal
+![Login Screen](screenshots/login.png)
 
-## Contributing
+### 2. Operations Dashboard & Live Analytics
+![Operations Dashboard](screenshots/dashboard.png)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Custom Furniture Orders & Revision Tracking
+![Custom Orders](screenshots/orders.png)
 
-## Code of Conduct
+### 4. Workshop Production Schedule & Bay Allocation
+![Production Schedule](screenshots/schedule.png)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 5. Commercial Invoicing & Executive Reports (PDF & CSV)
+![Reports and Exports](screenshots/reports.png)
